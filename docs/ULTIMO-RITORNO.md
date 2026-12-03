@@ -7,7 +7,7 @@
 2. ⚠️ I controlli sul commit. Diff, blob e `--verifica` tornano. Deviazione: `git status --porcelain | wc -l` stampa 1 e non 0, per la sola riga `?? docs/` (la bozza di `docs/ULTIMO-RITORNO.md:1`, creata dopo il passo 0 come chiede il piano). Con `--untracked-files=no` stampa 0.
 3. ⚠️ La traduzione e la build. Tutto esce 0. Stessa deviazione del passo 2 sullo stato: resta la sola riga `?? docs/`.
 4. ☑ La revisione, prima del push: 3 risultati, nessuna correzione (punto 9).
-5. ☐ Il ritorno, il push, la PR.
+5. ⚠️ Il ritorno, il push, la PR. Ritorno committato in `aa48277917a023cdaec9d95063e7acc50c021342`, ramo pubblicato, PR numero 1 aperta. Deviazione: un secondo commit sul solo `docs/ULTIMO-RITORNO.md:1` per scrivere qui il numero della PR e la misura del punto 6, che esistono solo dopo il push; senza `--force`.
 
 ### Passo 0, i numeri
 
@@ -29,7 +29,8 @@
 - Ramo: `claude/edu-lezione8-foster`.
 - Base: `origin/main` = `721c190840a2b0587cb42b448c477ba6e7ab46d1`.
 - Commit di codice: `5c6c0dc49cbe5e0ccc71afd029a0aac0c48da2cd`.
-- PR: non ancora aperta quando questo file è stato scritto la prima volta.
+- Primo commit del ritorno: `aa48277917a023cdaec9d95063e7acc50c021342`. Il secondo, che aggiunge questi dati, è la testa del ramo.
+- PR: numero 1, https://github.com/wolfwood370-cell/nc-education/pull/1, aperta verso `main` e non unita.
 
 ## 2. Il manifesto
 
@@ -85,7 +86,24 @@ uscita=0
 src/data/rpe-course-data.tsx
 ```
 
-**Punto 6, ramo pubblicato e PR aperta.** Si misura dopo questo commit: vedi sotto, quando aggiornato.
+Dopo il primo commit del ritorno lo stesso comando stampa i due file del manifesto, e `git status --porcelain | wc -l` stampa 0:
+
+```
+docs/ULTIMO-RITORNO.md
+src/data/rpe-course-data.tsx
+```
+
+**Punto 6, ramo pubblicato e PR aperta, non unita.** `git ls-remote --heads origin claude/edu-lezione8-foster`, letto prima del secondo commit del ritorno.
+
+```
+aa48277917a023cdaec9d95063e7acc50c021342	refs/heads/claude/edu-lezione8-foster
+```
+
+`gh pr view claude/edu-lezione8-foster --json number,state,mergedAt,baseRefName,headRefName`. Atteso aperta verso `main`, non unita.
+
+```
+{"baseRefName":"main","headRefName":"claude/edu-lezione8-foster","mergedAt":null,"number":1,"state":"OPEN"}
+```
 
 **La traduzione e la build (passo 3, fuori dal contratto).**
 
@@ -119,6 +137,8 @@ uscita=1
 Divergenze:
 
 - Stato non vuoto ai passi 2 e 3 per la bozza del ritorno (`docs/ULTIMO-RITORNO.md:1`), vedi il piano.
+- Due commit sul ritorno invece di uno (`docs/ULTIMO-RITORNO.md:1`), vedi il passo 5. Il commit di codice resta uno.
+- Un'osservazione estranea al diff è riportata solo nella risposta in chat, non qui.
 
 Trovati, nessuno corretto:
 
