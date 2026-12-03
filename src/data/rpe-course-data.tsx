@@ -373,8 +373,8 @@ export const rpeLessonContent: Record<string, LessonContent> = {
       <div className="space-y-6 text-foreground/80 leading-relaxed">
         <p>
           L'RPE della sessione non è la media matematica delle serie. È una valutazione globale dell'impatto che l'allenamento ha avuto sul tuo sistema nervoso e sulle tue riserve energetiche.
-          Una sessione può avere singole serie intense (RPE 9), ma se il volume è basso e i recuperi lunghi, l'RPE della sessione potrebbe essere solo 6.
-          Al contrario, una sessione metabolica ad alta densità può avere serie a RPE 7, ma lasciarti un RPE sessione di 9.
+          Una sessione può avere singole serie intense (RPE 9), ma se il volume è basso e i recuperi lunghi, l'RPE della sessione potrebbe essere solo 3-4.
+          Al contrario, una sessione metabolica ad alta densità può avere serie a RPE 7, ma lasciarti un RPE sessione di 7-8.
         </p>
 
         <h3 className="text-xl font-bold text-foreground mt-6">La Regola dei 10 Minuti</h3>
@@ -389,10 +389,10 @@ export const rpeLessonContent: Record<string, LessonContent> = {
           <h4 className="font-bold text-foreground mb-2">Esempio Pratico:</h4>
           <p className="text-base text-foreground/80">
             Hai fatto un allenamento di forza pura: poche ripetizioni, recuperi lunghi (3-5 min).
-            Le singole serie erano pesanti (RPE 9), ma sei uscito dalla palestra fresco. <strong>RPE Sessione: 6 (Moderato).</strong>
+            Le singole serie erano pesanti (RPE 9), ma sei uscito dalla palestra fresco. <strong>RPE Sessione: 3-4.</strong>
             <br /><br />
             Hai fatto un circuito metabolico: pesi leggeri, zero recupero.
-            Le singole serie erano facili (RPE 6), ma alla fine sei a terra senza fiato. <strong>RPE Sessione: 8-9 (Alto).</strong>
+            Le singole serie erano facili (RPE 6), ma alla fine sei a terra senza fiato. <strong>RPE Sessione: 7-8.</strong>
           </p>
         </div>
       </div>
